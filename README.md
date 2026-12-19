@@ -321,10 +321,10 @@ public int updateSample();
 トランザクションの管理は、Atom SQLを使用するフレームワークに依存する  
 例として、Spring Frameworkであれば`@Transactional`アノテーションによりトランザクション管理を行う  
 `@Transactional`アノテーションはSqlProxyに付与するのではなく、SqlProxyを使用するクラス（例えばServiceクラス）のメソッドに付与する  
-また、`io.github.tezch.atomsql.AtomSql##bollowConnection`を使用することで直接コミット、ロールバックを行うことも可能  
+また、`io.github.tezch.atomsql.AtomSql##borrowConnection`を使用することで直接コミット、ロールバックを行うことも可能  
 
 ```java
-atomSql.bollowConnection(c -> c.commit());
+atomSql.borrowConnection(c -> c.commit());
 ```
 
 - バッチ実行  

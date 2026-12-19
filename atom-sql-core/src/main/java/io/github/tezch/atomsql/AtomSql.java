@@ -230,6 +230,14 @@ public class AtomSql {
 
 	/**
 	 * 通常のコンストラクタです。<br>
+	 * @param sqlService {@link SqlService}
+	 */
+	public AtomSql(SqlService sqlService) {
+		this(new SqlServices(sqlService));
+	}
+
+	/**
+	 * 通常のコンストラクタです。<br>
 	 * {@link SqlServices}の持つ{@link SqlService}の実装を切り替えることで、動作検証や自動テスト用に実行することが可能です。
 	 * @param sqlServices {@link SqlServices}
 	 */
@@ -885,8 +893,8 @@ public class AtomSql {
 	 * 処理内では、スレッドセーフではない値を使用することが可能です。
 	 * @param consumer
 	 */
-	public void bollowConnection(Consumer<ConnectionProxy> consumer) {
-		bollowConnection(null, consumer);
+	public void borrowConnection(Consumer<ConnectionProxy> consumer) {
+		borrowConnection(null, consumer);
 	}
 
 	/**
@@ -897,7 +905,7 @@ public class AtomSql {
 	 * @param qualifier {@link Qualifier}に使用する値
 	 * @param consumer
 	 */
-	public void bollowConnection(String qualifier, Consumer<ConnectionProxy> consumer) {
+	public void borrowConnection(String qualifier, Consumer<ConnectionProxy> consumer) {
 		tryNonThreadSafe(() -> sqlServices.get(qualifier).sqlService().borrowConnection(consumer));
 	}
 
