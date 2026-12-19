@@ -101,7 +101,7 @@ public class JdbcTemplateSqlService implements SqlService {
 	}
 
 	@Override
-	public void borrowConnection(Consumer<ConnectionProxy> consumer) {
+	public void withConnection(Consumer<ConnectionProxy> consumer) {
 		jdbcTemplate.execute((ConnectionCallback<Object>) con -> {
 			consumer.accept(new SimpleConnectionProxy(con));
 

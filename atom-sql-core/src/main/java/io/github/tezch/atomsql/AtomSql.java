@@ -313,7 +313,7 @@ public class AtomSql {
 			}
 
 			@Override
-			public void borrowConnection(Consumer<ConnectionProxy> consumer) {
+			public void withConnection(Consumer<ConnectionProxy> consumer) {
 				throw new UnsupportedOperationException();
 			}
 		});
@@ -893,8 +893,8 @@ public class AtomSql {
 	 * 処理内では、スレッドセーフではない値を使用することが可能です。
 	 * @param consumer
 	 */
-	public void borrowConnection(Consumer<ConnectionProxy> consumer) {
-		borrowConnection(null, consumer);
+	public void withConnection(Consumer<ConnectionProxy> consumer) {
+		withConnection(null, consumer);
 	}
 
 	/**
@@ -905,8 +905,8 @@ public class AtomSql {
 	 * @param qualifier {@link Qualifier}に使用する値
 	 * @param consumer
 	 */
-	public void borrowConnection(String qualifier, Consumer<ConnectionProxy> consumer) {
-		tryNonThreadSafe(() -> sqlServices.get(qualifier).sqlService().borrowConnection(consumer));
+	public void withConnection(String qualifier, Consumer<ConnectionProxy> consumer) {
+		tryNonThreadSafe(() -> sqlServices.get(qualifier).sqlService().withConnection(consumer));
 	}
 
 	private static final String[] emptyStringArray = {};

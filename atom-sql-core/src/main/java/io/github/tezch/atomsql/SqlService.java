@@ -76,7 +76,7 @@ public interface SqlService {
 	 * {@link ConnectionProxy}を使用して行う処理を実施します。
 	 * @param consumer
 	 */
-	void borrowConnection(Consumer<ConnectionProxy> consumer);
+	void withConnection(Consumer<ConnectionProxy> consumer);
 
 	/**
 	 * BindingValue

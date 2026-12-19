@@ -147,7 +147,7 @@ public class JdbcSqlService implements SqlService {
 	}
 
 	@Override
-	public void borrowConnection(Consumer<ConnectionProxy> consumer) {
+	public void withConnection(Consumer<ConnectionProxy> consumer) {
 		try (var conn = supplier.get()) {
 			connection.set(conn);
 
@@ -160,7 +160,7 @@ public class JdbcSqlService implements SqlService {
 	}
 
 	/**
-	 * borrowConnection中は同一のConnectionの使用を強制する
+	 * {@link #withConnection}中は同一のConnectionの使用を強制する
 	 */
 	private Connection connection() {
 		var con = connection.get();
