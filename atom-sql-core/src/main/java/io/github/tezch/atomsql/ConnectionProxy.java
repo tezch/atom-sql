@@ -3,6 +3,7 @@ package io.github.tezch.atomsql;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.Connection;
+import java.sql.NClob;
 
 /**
  * {@link Connection}を機能制限したインターフェイスです。<br>
@@ -24,12 +25,8 @@ public interface ConnectionProxy {
 	Clob createClob();
 
 	/**
-	 * @see Connection#commit()
+	 * @see Connection#createNClob()
+	 * @return {@link NClob}
 	 */
-	void commit();
-
-	/**
-	 * @see Connection#rollback()
-	 */
-	void rollback();
+	NClob createNClob();
 }

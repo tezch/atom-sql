@@ -3,6 +3,7 @@ package io.github.tezch.atomsql.internal;
 import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.Connection;
+import java.sql.NClob;
 import java.sql.SQLException;
 
 import io.github.tezch.atomsql.AtomSqlException;
@@ -43,18 +44,9 @@ public class SimpleConnectionProxy implements ConnectionProxy {
 	}
 
 	@Override
-	public void commit() {
+	public NClob createNClob() {
 		try {
-			con.commit();
-		} catch (SQLException e) {
-			throw new AtomSqlException(e);
-		}
-	}
-
-	@Override
-	public void rollback() {
-		try {
-			con.rollback();
+			return con.createNClob();
 		} catch (SQLException e) {
 			throw new AtomSqlException(e);
 		}
