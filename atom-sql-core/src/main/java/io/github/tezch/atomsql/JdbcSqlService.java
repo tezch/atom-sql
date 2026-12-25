@@ -72,7 +72,6 @@ public class JdbcSqlService implements SqlService {
 			var stream = StreamSupport.stream(
 				Spliterators.spliteratorUnknownSize(
 					new ResultSetIterator<T>(rs, rowMapper),
-
 					Spliterator.NONNULL | Spliterator.IMMUTABLE),
 				false);
 
@@ -80,7 +79,7 @@ public class JdbcSqlService implements SqlService {
 			var frs = rs;
 			stream.onClose(() -> {
 				try {
-					close(frs, fps, conn);
+					close(frs, fps);
 				} catch (SQLException e) {
 					throw new AtomSqlException(e);
 				}
@@ -89,7 +88,7 @@ public class JdbcSqlService implements SqlService {
 			return stream;
 		} catch (SQLException e) {
 			try {
-				close(rs, ps, conn);
+				close(rs, ps);
 			} catch (SQLException ex) {
 				e.addSuppressed(ex);
 			}
@@ -97,7 +96,7 @@ public class JdbcSqlService implements SqlService {
 			throw new AtomSqlException(e);
 		} catch (Exception e) {
 			try {
-				close(rs, ps, conn);
+				close(rs, ps);
 			} catch (SQLException ex) {
 				e.addSuppressed(ex);
 			}
@@ -106,8 +105,8 @@ public class JdbcSqlService implements SqlService {
 		}
 	}
 
-	private static void close(ResultSet rs, PreparedStatement ps, Connection conn) throws SQLException {
-		try (rs; ps; conn) {}
+	private static void close(ResultSet rs, PreparedStatement ps) throws SQLException {
+		try (rs; ps) {}
 	}
 
 	@Override
