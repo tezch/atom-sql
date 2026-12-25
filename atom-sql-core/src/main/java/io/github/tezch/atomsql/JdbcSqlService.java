@@ -111,7 +111,9 @@ public class JdbcSqlService implements SqlService {
 
 	@Override
 	public int update(String sql, PreparedStatementSetter pss, SqlProxySnapshot snapshot) {
-		try (var conn = connection()) {
+		var conn = connection();
+
+		try {
 			try (var ps = conn.prepareStatement(AtomSql.NEW_LINE + sql)) {
 				pss.setValues(ps);
 
@@ -147,12 +149,12 @@ public class JdbcSqlService implements SqlService {
 
 	@Override
 	public void withConnection(Consumer<ConnectionProxy> consumer) {
-		try (var conn = supplier.get()) {
+		var conn = supplier.get();
+
+		try {
 			connection.set(conn);
 
 			consumer.accept(new SimpleConnectionProxy(conn));
-		} catch (SQLException e) {
-			throw new AtomSqlException(e);
 		} finally {
 			connection.remove();
 		}
